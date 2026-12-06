@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
-      - run: npx eslint app.js || echo "No linter configured"
+      - run: node --check app.js
 
   build:
     runs-on: ubuntu-latest

@@ -3,8 +3,10 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = 3001;
-const DATA_FILE = path.join(__dirname, 'movies.json');
+const PORT = Number(process.env.PORT) || 3001;
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+const DATA_FILE = path.join(DATA_DIR, 'movies.json');
+fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const MOVIES = [
   { id: 1, title: 'The Shawshank Redemption', year: 1994, genre: 'Drama & Thriller', rating: 9.3, poster: '🎬' },
@@ -50,9 +52,9 @@ app.get('/', (req, res) => {
 
 app.get('/movie/:id', (req, res) => {
   const movie = MOVIES.find(m => m.id === Number(req.params.id));
+  if (!movie) return res.redirect('/');
   const watchlist = loadWatchlist();
   const inWatchlist = watchlist.some(w => w.id === movie.id);
-  if (!movie) return res.redirect('/');
   res.render('movie', { movie, inWatchlist });
 });
 

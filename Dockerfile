@@ -3,9 +3,13 @@ FROM node:20-alpine
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 COPY . .
+RUN mkdir -p /app/data && chown -R node:node /app/data
+
+ENV NODE_ENV=production
+ENV DATA_DIR=/app/data
 
 EXPOSE 3001
 

@@ -1,7 +1,7 @@
 {
-  "name": "irfan-coffee-shop",
+  "name": "movie-library-devops",
   "version": "1.0.0",
-  "description": "Irfan's Coffee Shop - Node.js Web App",
+  "description": "Containerized movie catalog and watchlist app for demonstrating Docker and CI/CD practices",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
